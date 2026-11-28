@@ -1,0 +1,1079 @@
+<Quran Korean>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al-Quran Korean | 꾸란 한국어 | القرآن الكريم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #071912;
+      --bg-secondary: #0d281e;
+      --bg-card: #123528;
+      --bg-card-hover: #174232;
+      --gold: #f5c342;
+      --gold-dim: rgba(245, 195, 66, 0.16);
+      --emerald-accent: #2ec486;
+      --text-main: #f3f7f5;
+      --text-muted: #a3bdb2;
+      --border: rgba(245, 195, 66, 0.22);
+      --danger: #e06c6c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-main);
+      font-family: 'Inter', 'Noto Sans KR', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 25, 18, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1b4d39, #0e2e22);
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-family: 'Amiri Quran', serif;
+      font-size: 1.25rem;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: #071912;
+    }
+
+    .icon-btn {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.45rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.2s;
+    }
+
+    .icon-btn:hover { background: var(--bg-card-hover); }
+
+    /* Layout */
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 1.25rem;
+      flex: 1;
+    }
+
+    @media (max-width: 840px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    /* Sidebar Surah List */
+    .sidebar {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+      height: fit-content;
+      max-height: calc(100vh - 110px);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      position: sticky;
+      top: 78px;
+    }
+
+    @media (max-width: 840px) {
+      .sidebar { position: static; max-height: 320px; }
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--gold); }
+
+    .surah-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding-inline-end: 4px;
+    }
+
+    .surah-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: start;
+      transition: all 0.15s;
+    }
+
+    .surah-item:hover { background: var(--bg-card); }
+    .surah-item.active {
+      background: var(--bg-card);
+      border-color: var(--gold);
+    }
+
+    .surah-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .surah-meta {
+      flex: 1;
+      margin-inline: 0.65rem;
+    }
+
+    .surah-meta strong { display: block; font-size: 0.9rem; }
+    .surah-meta span { font-size: 0.76rem; color: var(--text-muted); }
+
+    .surah-ar {
+      font-family: 'Amiri Quran', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+
+    /* Main Reader */
+    .reader {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .surah-banner {
+      background: radial-gradient(circle at top right, #184936, #0c261c);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.4rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .pill-badge {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .banner-arabic {
+      font-family: 'Amiri Quran', serif;
+      font-size: 2.25rem;
+      color: #ffffff;
+      line-height: 1.5;
+    }
+
+    .banner-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .banner-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .play-primary-btn {
+      background: var(--gold);
+      color: #071912;
+      border: none;
+      border-radius: 999px;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 0.35rem;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .play-primary-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .mode-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 0.35rem;
+    }
+
+    .mode-pill {
+      background: rgba(7, 25, 18, 0.65);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-pill.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    /* Ayah Cards */
+    .ayah-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .ayah-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .ayah-card.playing {
+      border-color: var(--gold);
+      background: var(--bg-card);
+    }
+
+    .ayah-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+    }
+
+    .ayah-num {
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 8px;
+    }
+
+    .ayah-actions {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .mini-btn {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    .arabic-text {
+      font-family: 'Amiri Quran', serif;
+      font-size: 1.95rem;
+      line-height: 2.25;
+      text-align: right;
+      direction: rtl;
+      color: #ffffff;
+      margin-bottom: 0.85rem;
+      padding-top: 0.25rem;
+    }
+
+    .arabic-text.indopak {
+      line-height: 2.45;
+      letter-spacing: 0.01em;
+    }
+
+    .translation-text {
+      font-size: 0.98rem;
+      color: #dce8e2;
+      line-height: 1.75;
+    }
+
+    .translation-text.urdu {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      direction: rtl;
+      text-align: right;
+      font-size: 1.15rem;
+      line-height: 2.25;
+    }
+
+    /* Modals (Settings & Tajweed) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 12, 8, 0.8);
+      display: none;
+      place-items: center;
+      z-index: 60;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal {
+      background: var(--bg-secondary);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+    }
+
+    .modal-header h2 {
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    select, input[type="range"] {
+      width: 100%;
+      background: var(--bg-primary);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .tajweed-item {
+      background: var(--bg-card);
+      border-radius: 10px;
+      padding: 0.75rem;
+      border-inline-start: 4px solid var(--gold);
+    }
+
+    .tajweed-item strong { display: block; margin-bottom: 0.25rem; }
+    .tajweed-item p { font-size: 0.84rem; color: var(--text-muted); }
+
+    /* Audio Bar */
+    .audio-bar {
+      position: sticky;
+      bottom: 0;
+      background: #092017;
+      border-top: 1px solid var(--gold);
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      z-index: 45;
+    }
+
+    .audio-status {
+      font-size: 0.86rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-badge">القرآن</div>
+      <div>
+        <h1 id="appTitle">Al-Quran Korean</h1>
+        <p id="appSubtitle">Arabic • Korean • Urdu Quran Companion</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="lang-switcher" role="group" aria-label="UI Language">
+        <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">English</button>
+        <button class="lang-btn" data-lang="ko" onclick="setLanguage('ko')">한국어</button>
+        <button class="lang-btn" data-lang="ur" onclick="setLanguage('ur')">اردو</button>
+      </div>
+      <button class="icon-btn" onclick="openModal('tajweedModal')" id="btnTajweed">Tajweed Rules</button>
+      <button class="icon-btn" onclick="openModal('settingsModal')" id="btnSettings">Settings</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="sidebar">
+      <input type="text" class="search-input" id="surahSearch" placeholder="Search Surah..." oninput="filterSurahs()" />
+      <div class="surah-list" id="surahList"></div>
+    </aside>
+
+    <section class="reader">
+      <div class="surah-banner">
+        <span class="pill-badge" id="surahMetaBadge">Surah 1 • Meccan • 7 Ayahs</span>
+        <div class="banner-arabic" id="bannerArabic">سُورَةُ الْفَاتِحَةِ</div>
+        <div class="banner-title" id="bannerTitle">Al-Fatihah</div>
+        <div class="banner-sub" id="bannerSub">King Fahd Complex Uthmani Script</div>
+
+        <button class="play-primary-btn" id="mainPlayBtn" onclick="togglePlaySurah()">
+          ▶ Listen: Arabic + English
+        </button>
+
+        <div class="mode-pills">
+          <button class="mode-pill active" id="modeDual" onclick="setPlayMode('dual')">Arabic + Translation</button>
+          <button class="mode-pill" id="modeArabic" onclick="setPlayMode('arabic')">Arabic Only</button>
+          <button class="mode-pill" id="modeTrans" onclick="setPlayMode('trans')">Translation Audio</button>
+        </div>
+      </div>
+
+      <div class="ayah-list" id="ayahList"></div>
+    </section>
+  </main>
+
+  <div class="audio-bar">
+    <div class="audio-status" id="audioStatus">Ready</div>
+    <div style="display:flex; gap:0.5rem;">
+      <button class="mini-btn" onclick="prevAyah()" id="btnPrev">⏮ Prev</button>
+      <button class="mini-btn" onclick="stopAudio()" id="btnStop">⏹ Stop</button>
+      <button class="mini-btn" onclick="nextAyah()" id="btnNext">Next ⏭</button>
+    </div>
+  </div>
+
+  <footer>
+    Al-Quran Korean (꾸란 한국어) • Built by Zubair Ahmed • Script & Translations via Quran.com API • Audio via EveryAyah.com
+  </footer>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" onclick="closeModalOnBackdrop(event, 'settingsModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="settingsHeading">Settings</h2>
+        <button class="mini-btn" onclick="closeModal('settingsModal')" id="closeSettingsBtn">Close</button>
+      </div>
+
+      <div class="field-group">
+        <label for="reciterSelect" id="lblReciter">Arabic Qari Reciter</label>
+        <select id="reciterSelect" onchange="onReciterChange()"></select>
+      </div>
+
+      <!-- Urdu-Only Script Selector -->
+      <div class="field-group" id="urduScriptGroup" style="display:none;">
+        <label for="scriptSelect" id="lblScript">قرآنی رسم الخط</label>
+        <select id="scriptSelect" onchange="onScriptChange()">
+          <option value="uthmani">عثمانی رسم الخط (Uthmani)</option>
+          <option value="indopak">انڈو پاک رسم الخط (Indo-Pak)</option>
+        </select>
+      </div>
+
+      <!-- Urdu-Only Translation Voice Selector -->
+      <div class="field-group" id="urduVoiceGroup" style="display:none;">
+        <label for="urduVoiceSelect" id="lblUrduVoice">اردو ترجمہ آواز</label>
+        <select id="urduVoiceSelect" onchange="onUrduVoiceChange()">
+          <option value="shamshad">شمشاد علی خان (Shamshad Ali Khan Audio)</option>
+          <option value="tts">اے آئی اردو آواز (Browser AI Voice)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="fontRange" id="lblFontSize">Arabic Font Size</label>
+        <input type="range" id="fontRange" min="24" max="44" value="31" oninput="updateFontSize(this.value)" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Tajweed Modal -->
+  <div class="modal-backdrop" id="tajweedModal" onclick="closeModalOnBackdrop(event, 'tajweedModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="tajweedHeading">Tajweed Rules</h2>
+        <button class="mini-btn" onclick="closeModal('tajweedModal')" id="closeTajweedBtn">Close</button>
+      </div>
+      <div id="tajweedList" style="display:flex; flex-direction:column; gap:0.65rem;"></div>
+    </div>
+  </div>
+
+  <script>
+    const UI_STRINGS = {
+      en: {
+        dir: "ltr",
+        appTitle: "Al-Quran Korean",
+        appSubtitle: "Arabic • Korean • Urdu Quran Companion",
+        tajweedBtn: "Tajweed Rules",
+        settingsBtn: "Settings",
+        searchPlaceholder: "Search Surah...",
+        bannerSubUthmani: "King Fahd Complex Uthmani Script • Sahih International",
+        playDual: "▶ Listen: Arabic + English",
+        playArabic: "▶ Listen: Arabic Recitation",
+        playTrans: "▶ Listen: English Audio",
+        pauseBtn: "⏸ Pause Playback",
+        modeDual: "Arabic + English",
+        modeArabic: "Arabic Only",
+        modeTrans: "English Audio",
+        settingsHeading: "Settings",
+        close: "Close",
+        lblReciter: "Arabic Qari Reciter",
+        lblFontSize: "Arabic Font Size",
+        tajweedHeading: "Tajweed Rules",
+        ready: "Ready",
+        playingAyah: "Playing Ayah",
+        prev: "⏮ Prev",
+        stop: "⏹ Stop",
+        next: "Next ⏭",
+        ayahLabel: "Ayah",
+        tajweedRules: [
+          { title: "Ghunnah (Nasalization)", desc: "Hold nasal sound for 2 counts on Noon (نّ) and Meem (مّ) with Shaddah.", color: "#2ec486" },
+          { title: "Qalqalah (Echoing Sound)", desc: "Slight bouncing echo when letters ق ط ب ج د carry a Sukoon.", color: "#f5c342" },
+          { title: "Ikhfa (Concealment)", desc: "Soft nasal blending when Noon Sakinah or Tanween precedes any of the 15 Ikhfa letters.", color: "#e09f3e" },
+          { title: "Idgham (Merging)", desc: "Merge Noon Sakinah or Tanween into letters ي ر م ل و ن.", color: "#68b0ab" },
+          { title: "Madd (Elongation)", desc: "Stretch vowel sounds for 2, 4, or 6 counts depending on Hamza or Sukoon.", color: "#d4a373" }
+        ]
+      },
+      ko: {
+        dir: "ltr",
+        appTitle: "꾸란 한국어 (Al-Quran Korean)",
+        appSubtitle: "아랍어 • 한국어 • 우르두어 성 꾸란",
+        tajweedBtn: "타즈위드 규칙",
+        settingsBtn: "설정",
+        searchPlaceholder: "수라(장) 검색...",
+        bannerSubUthmani: "왕립 파흐드 꾸란 인쇄청 우스마니 원문",
+        playDual: "▶ 아랍어 + 한국어 동시 듣기",
+        playArabic: "▶ 아랍어 낭송 듣기",
+        playTrans: "▶ 한국어 번역 듣기",
+        pauseBtn: "⏸ 일시정지",
+        modeDual: "아랍어+한국어",
+        modeArabic: "아랍어 낭송",
+        modeTrans: "한국어 음성",
+        settingsHeading: "설정",
+        close: "닫기",
+        lblReciter: "아랍어 낭송자 (카리) 선택",
+        lblFontSize: "아랍어 글자 크기",
+        tajweedHeading: "타즈위드 (독송법) 규칙",
+        ready: "재생 준비 완료",
+        playingAyah: "재생 중인 절",
+        prev: "⏮ 이전 절",
+        stop: "⏹ 정지",
+        next: "다음 절 ⏭",
+        ayahLabel: "절",
+        tajweedRules: [
+          { title: "군나 (Ghunnah - 비음)", desc: "샤다(ّ)가 붙은 눈(نّ)과 밈(مّ)을 발음할 때 2박자 동안 콧소리를 유지합니다.", color: "#2ec486" },
+          { title: "칼칼라 (Qalqalah - 울림음)", desc: "수쿤(ْ)이 붙은 자음(ق ط ب ج د)을 발음할 때 가볍게 튕기는 울림을 줍니다.", color: "#f5c342" },
+          { title: "이크파 (Ikhfa - 은폐음)", desc: "눈 사키나 또는 탄윈 뒤에 15개 이크파 문자가 올 때 부드럽게 비음으로 연결합니다.", color: "#e09f3e" },
+          { title: "이드감 (Idgham - 동화)", desc: "눈 사키나 또는 탄윈을 뒤따르는 문자(ي ر م ل و ن)와 하나로 합쳐 발음합니다.", color: "#68b0ab" },
+          { title: "마드 (Madd - 장음)", desc: "함자나 수쿤의 위치에 따라 모음을 2박자, 4박자 또는 6박자로 길게 늘여 읽습니다.", color: "#d4a373" }
+        ]
+      },
+      ur: {
+        dir: "rtl",
+        appTitle: "القرآن الکریم (اردو • کورین)",
+        appSubtitle: "عربی متن، اردو اور کورین ترجمہ و تلاوت",
+        tajweedBtn: "قواعدِ تجوید",
+        settingsBtn: "ترتیبات (Settings)",
+        searchPlaceholder: "سورت تلاش کریں...",
+        bannerSubUthmani: "عثمانی و انڈو پاک رسم الخط • اردو ترجمہ",
+        playDual: "▶ عربی + اردو ایک ساتھ سنیں",
+        playArabic: "▶ عربی تلاوت سنیں",
+        playTrans: "▶ اردو ترجمہ سنیں",
+        pauseBtn: "⏸ توقف کریں",
+        modeDual: "عربی + اردو",
+        modeArabic: "صرف عربی",
+        modeTrans: "اردو آڈیو",
+        settingsHeading: "ترتیبات",
+        close: "بند کریں",
+        lblReciter: "قاری منتخب کریں",
+        lblFontSize: "عربی فونٹ کا سائز",
+        tajweedHeading: "قواعدِ تجوید",
+        ready: "تلاوت کے لیے تیار",
+        playingAyah: "جاری آیت",
+        prev: "⏮ پچھلی آیت",
+        stop: "⏹ روکیں",
+        next: "اگلی آیت ⏭",
+        ayahLabel: "آیت",
+        tajweedRules: [
+          { title: "غنہ (Ghunnah)", desc: "نون مشدد (نّ) اور میم مشدد (مّ) پر دو حرکات کے برابر ناک میں آواز ٹھہرانا۔", color: "#2ec486" },
+          { title: "قلقلہ (Qalqalah)", desc: "حروفِ قلقلہ (ق ط ب ج د) پر جزم (سکون) ہو تو آواز کو ہلکا سا لوٹا کر پڑھنا۔", color: "#f5c342" },
+          { title: "اخفاء (Ikhfa)", desc: "نون ساکن یا تنوین کے بعد حروفِ اخفاء آئیں تو آواز کو ناک میں چھپا کر پڑھنا۔", color: "#e09f3e" },
+          { title: "ادغام (Idgham)", desc: "نون ساکن یا تنوین کو حروفِ یرملون (ي ر م ل و ن) میں ملا کر پڑھنا۔", color: "#68b0ab" },
+          { title: "مد (Madd)", desc: "حروفِ مدہ کے بعد ہمزہ یا سکون کی وجہ سے آواز کو 2، 4 یا 6 حرکات تک لمبا کرنا۔", color: "#d4a373" }
+        ]
+      }
+    };
+
+    // Reciters: Saud Al-Shuraim and Qari Waheed Zafar appear ONLY in Korean UI mode
+    const RECITERS = [
+      { id: "Alafasy_128kbps", name: { en: "Mishary Rashid Alafasy", ko: "미샤리 라시드 알 아파시", ur: "مشاري راشد العفاسي" }, koreanOnly: false },
+      { id: "Abu_Bakr_Ash-Shaatree_128kbps", name: { en: "Abu Bakr Ash-Shatri", ko: "아부 바크르 알 샤트리", ur: "ابو بکر الشاطری" }, koreanOnly: false },
+      { id: "Husary_128kbps", name: { en: "Mahmoud Khalil Al-Husary", ko: "마흐무드 칼릴 알 후사리", ur: "محمود خلیل الحصری" }, koreanOnly: false },
+      { id: "Saood_ash-Shuraym_128kbps", name: { en: "Saud Al-Shuraim", ko: "사우드 알 슈라임 (Saud)", ur: "سعود الشریم" }, koreanOnly: true },
+      { id: "waheed_zafar", name: { en: "Qari Waheed Zafar", ko: "카리 와히드 자파르 (Qari Waheed Zafar)", ur: "قاری وحید ظفر" }, koreanOnly: true, folder: "translations/English/Sahih_Intnl_Ibrahim_Walk_192kbps" }
+    ];
+
+    const TRANSLATION_IDS = { en: 20, ko: 219, ur: 97 }; // Sahih Intnl, Korean, Tafheem/Maududi Urdu
+
+    let state = {
+      lang: "en",
+      surah: 1,
+      surahs: [],
+      verses: [],
+      reciter: "Alafasy_128kbps",
+      script: "uthmani", // Only selectable in Urdu mode
+      urduVoice: "shamshad", // 'shamshad' | 'tts' (Only selectable in Urdu mode)
+      playMode: "dual", // 'dual' | 'arabic' | 'trans'
+      fontSize: 31,
+      isPlaying: false,
+      currentAyahIdx: 0
+    };
+
+    const audioPlayer = new Audio();
+
+    function pad3(n) { return String(n).padStart(3, "0"); }
+
+    async function init() {
+      populateReciterSelect();
+      renderTajweedRules();
+      await loadSurahList();
+      await loadSurah(1);
+    }
+
+    async function loadSurahList() {
+      try {
+        const res = await fetch("https://api.quran.com/api/v4/chapters?language=en");
+        const data = await res.json();
+        state.surahs = data.chapters || [];
+      } catch (e) {
+        state.surahs = [{ id: 1, name_simple: "Al-Fatihah", name_arabic: "الفاتحة", verses_count: 7, revelation_place: "makkah" }];
+      }
+      renderSurahList();
+    }
+
+    function renderSurahList(filter = "") {
+      const list = document.getElementById("surahList");
+      const q = filter.trim().toLowerCase();
+      list.innerHTML = "";
+      state.surahs
+        .filter(s => !q || s.name_simple.toLowerCase().includes(q) || String(s.id) === q || s.name_arabic.includes(q))
+        .forEach(s => {
+          const btn = document.createElement("button");
+          btn.className = "surah-item" + (s.id === state.surah ? " active" : "");
+          btn.onclick = () => loadSurah(s.id);
+          btn.innerHTML = `
+            <span class="surah-num">${s.id}</span>
+            <div class="surah-meta">
+              <strong>${s.name_simple}</strong>
+              <span>${s.verses_count} ${UI_STRINGS[state.lang].ayahLabel}</span>
+            </div>
+            <span class="surah-ar">${s.name_arabic}</span>
+          `;
+          list.appendChild(btn);
+        });
+    }
+
+    function filterSurahs() {
+      renderSurahList(document.getElementById("surahSearch").value);
+    }
+
+    async function loadSurah(surahNum) {
+      stopAudio();
+      state.surah = surahNum;
+      state.currentAyahIdx = 0;
+      renderSurahList(document.getElementById("surahSearch").value);
+
+      const activeScript = (state.lang === "ur" && state.script === "indopak") ? "indopak" : "uthmani";
+      const transId = TRANSLATION_IDS[state.lang] || 20;
+
+      const ayahList = document.getElementById("ayahList");
+      ayahList.innerHTML = `<div class="ayah-card" style="text-align:center;color:var(--text-muted);">Loading...</div>`;
+
+      try {
+        const [scriptRes, transRes] = await Promise.all([
+          fetch(`https://api.quran.com/api/v4/quran/verses/${activeScript}?chapter_number=${surahNum}`),
+          fetch(`https://api.quran.com/api/v4/quran/translations/${transId}?chapter_number=${surahNum}`)
+        ]);
+        const scriptData = await scriptRes.json();
+        const transData = await transRes.json();
+
+        const rawVerses = scriptData.verses || [];
+        const rawTrans = transData.translations || [];
+
+        state.verses = rawVerses.map((v, idx) => ({
+          num: idx + 1,
+          key: v.verse_key,
+          arabic: v.text_indopak || v.text_uthmani || "",
+          translation: (rawTrans[idx]?.text || "").replace(/<[^>]*>/g, "")
+        }));
+      } catch (err) {
+        state.verses = [
+          { num: 1, key: "1:1", arabic: "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ", translation: "In the name of Allah, the Entirely Merciful, the Especially Merciful." }
+        ];
+      }
+
+      updateBanner();
+      renderVerses();
+    }
+
+    function updateBanner() {
+      const ch = state.surahs.find(c => c.id === state.surah) || { id: state.surah, name_simple: `Surah ${state.surah}`, name_arabic: "", verses_count: state.verses.length };
+      const t = UI_STRINGS[state.lang];
+      document.getElementById("surahMetaBadge").textContent = `${ch.id} • ${ch.verses_count} ${t.ayahLabel}`;
+      document.getElementById("bannerArabic").textContent = ch.name_arabic;
+      document.getElementById("bannerTitle").textContent = ch.name_simple;
+      document.getElementById("bannerSub").textContent = t.bannerSubUthmani;
+      updatePlayButtonLabel();
+    }
+
+    function renderVerses() {
+      const container = document.getElementById("ayahList");
+      const isIndoPak = (state.lang === "ur" && state.script === "indopak");
+      container.innerHTML = "";
+
+      state.verses.forEach((v, idx) => {
+        const card = document.createElement("div");
+        card.className = "ayah-card" + (state.isPlaying && state.currentAyahIdx === idx ? " playing" : "");
+        card.id = `ayah-card-${idx}`;
+        card.innerHTML = `
+          <div class="ayah-top">
+            <span class="ayah-num">${state.surah}:${v.num}</span>
+            <div class="ayah-actions">
+              <button class="mini-btn" onclick="playSingleAyah(${idx})">▶</button>
+            </div>
+          </div>
+          <div class="arabic-text ${isIndoPak ? 'indopak' : ''}" style="font-size:${state.fontSize}px;">${v.arabic}</div>
+          <div class="translation-text ${state.lang === 'ur' ? 'urdu' : ''}">${v.translation}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function setLanguage(lang) {
+      stopAudio();
+      state.lang = lang;
+      const t = UI_STRINGS[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+
+      document.getElementById("appTitle").textContent = t.appTitle;
+      document.getElementById("appSubtitle").textContent = t.appSubtitle;
+      document.getElementById("btnTajweed").textContent = t.tajweedBtn;
+      document.getElementById("btnSettings").textContent = t.settingsBtn;
+      document.getElementById("surahSearch").placeholder = t.searchPlaceholder;
+      document.getElementById("modeDual").textContent = t.modeDual;
+      document.getElementById("modeArabic").textContent = t.modeArabic;
+      document.getElementById("modeTrans").textContent = t.modeTrans;
+      document.getElementById("settingsHeading").textContent = t.settingsHeading;
+      document.getElementById("closeSettingsBtn").textContent = t.close;
+      document.getElementById("lblReciter").textContent = t.lblReciter;
+      document.getElementById("lblFontSize").textContent = t.lblFontSize;
+      document.getElementById("tajweedHeading").textContent = t.tajweedHeading;
+      document.getElementById("closeTajweedBtn").textContent = t.close;
+      document.getElementById("audioStatus").textContent = t.ready;
+      document.getElementById("btnPrev").textContent = t.prev;
+      document.getElementById("btnStop").textContent = t.stop;
+      document.getElementById("btnNext").textContent = t.next;
+
+      // Show Indo-Pak script & Shamshad Urdu voice options ONLY when UI language is Urdu
+      const isUrdu = (lang === "ur");
+      document.getElementById("urduScriptGroup").style.display = isUrdu ? "flex" : "none";
+      document.getElementById("urduVoiceGroup").style.display = isUrdu ? "flex" : "none";
+
+      // Reset script back to Uthmani if user leaves Urdu mode
+      if (!isUrdu && state.script !== "uthmani") {
+        state.script = "uthmani";
+        document.getElementById("scriptSelect").value = "uthmani";
+      }
+
+      // Filter reciters (Saud & Waheed Zafar visible ONLY in Korean mode)
+      populateReciterSelect();
+      renderTajweedRules();
+      loadSurah(state.surah);
+    }
+
+    function populateReciterSelect() {
+      const select = document.getElementById("reciterSelect");
+      const allowed = RECITERS.filter(r => !r.koreanOnly || state.lang === "ko");
+
+      // Fallback if previously selected Korean-only reciter and user switched to English/Urdu
+      if (!allowed.some(r => r.id === state.reciter)) {
+        state.reciter = allowed[0].id;
+      }
+
+      select.innerHTML = allowed.map(r => `<option value="${r.id}" ${r.id === state.reciter ? "selected" : ""}>${r.name[state.lang]}</option>`).join("");
+    }
+
+    function onReciterChange() {
+      state.reciter = document.getElementById("reciterSelect").value;
+    }
+
+    function onScriptChange() {
+      state.script = document.getElementById("scriptSelect").value;
+      loadSurah(state.surah);
+    }
+
+    function onUrduVoiceChange() {
+      state.urduVoice = document.getElementById("urduVoiceSelect").value;
+    }
+
+    function updateFontSize(val) {
+      state.fontSize = Number(val);
+      document.querySelectorAll(".arabic-text").forEach(el => el.style.fontSize = `${state.fontSize}px`);
+    }
+
+    function setPlayMode(mode) {
+      state.playMode = mode;
+      document.getElementById("modeDual").classList.toggle("active", mode === "dual");
+      document.getElementById("modeArabic").classList.toggle("active", mode === "arabic");
+      document.getElementById("modeTrans").classList.toggle("active", mode === "trans");
+      updatePlayButtonLabel();
+    }
+
+    function updatePlayButtonLabel() {
+      const t = UI_STRINGS[state.lang];
+      const btn = document.getElementById("mainPlayBtn");
+      if (state.isPlaying) {
+        btn.textContent = t.pauseBtn;
+      } else if (state.playMode === "arabic") {
+        btn.textContent = t.playArabic;
+      } else if (state.playMode === "trans") {
+        btn.textContent = t.playTrans;
+      } else {
+        btn.textContent = t.playDual;
+      }
+    }
+
+    function togglePlaySurah() {
+      if (state.isPlaying) {
+        stopAudio();
+      } else {
+        playSingleAyah(state.currentAyahIdx);
+      }
+    }
+
+    function playSingleAyah(idx) {
+      if (idx < 0 || idx >= state.verses.length) {
+        stopAudio();
+        return;
+      }
+      state.currentAyahIdx = idx;
+      state.isPlaying = true;
+      updatePlayButtonLabel();
+
+      document.querySelectorAll(".ayah-card").forEach((c, i) => c.classList.toggle("playing", i === idx));
+      const activeCard = document.getElementById(`ayah-card-${idx}`);
+      if (activeCard) activeCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      const verse = state.verses[idx];
+      const fileCode = `${pad3(state.surah)}${pad3(verse.num)}.mp3`;
+      document.getElementById("audioStatus").textContent = `${UI_STRINGS[state.lang].playingAyah}: ${state.surah}:${verse.num}`;
+
+      const reciterObj = RECITERS.find(r => r.id === state.reciter) || RECITERS[0];
+      const arabicFolder = reciterObj.folder || reciterObj.id;
+      const arabicUrl = `https://everyayah.com/data/${arabicFolder}/${fileCode}`;
+      const shamshadUrduUrl = `https://everyayah.com/data/translations/urdu_shamshad_ali_khan_46kbps/${fileCode}`;
+
+      if (state.playMode === "arabic") {
+        playUrl(arabicUrl, () => playSingleAyah(idx + 1));
+      } else if (state.playMode === "trans") {
+        if (state.lang === "ur" && state.urduVoice === "shamshad") {
+          playUrl(shamshadUrduUrl, () => playSingleAyah(idx + 1));
+        } else {
+          speakText(verse.translation, state.lang, () => playSingleAyah(idx + 1));
+        }
+      } else {
+        // Dual mode: Arabic Qari first, followed immediately by Translation audio
+        playUrl(arabicUrl, () => {
+          if (!state.isPlaying) return;
+          if (state.lang === "ur" && state.urduVoice === "shamshad") {
+            playUrl(shamshadUrduUrl, () => playSingleAyah(idx + 1));
+          } else {
+            speakText(verse.translation, state.lang, () => playSingleAyah(idx + 1));
+          }
+        });
+      }
+    }
+
+    function playUrl(url, onEnded) {
+      audioPlayer.pause();
+      audioPlayer.src = url;
+      audioPlayer.onended = () => { if (state.isPlaying) onEnded(); };
+      audioPlayer.onerror = () => { if (state.isPlaying) onEnded(); };
+      audioPlayer.play().catch(() => {});
+    }
+
+    function speakText(text, lang, onEnded) {
+      if (!("speechSynthesis" in window)) {
+        onEnded();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang === "ko" ? "ko-KR" : (lang === "ur" ? "ur-PK" : "en-US");
+      utter.onend = () => { if (state.isPlaying) onEnded(); };
+      utter.onerror = () => { if (state.isPlaying) onEnded(); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopAudio() {
+      state.isPlaying = false;
+      audioPlayer.pause();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.querySelectorAll(".ayah-card").forEach(c => c.classList.remove("playing"));
+      document.getElementById("audioStatus").textContent = UI_STRINGS[state.lang].ready;
+      updatePlayButtonLabel();
+    }
+
+    function prevAyah() { playSingleAyah(Math.max(0, state.currentAyahIdx - 1)); }
+    function nextAyah() { playSingleAyah(Math.min(state.verses.length - 1, state.currentAyahIdx + 1)); }
+
+    function renderTajweedRules() {
+      const container = document.getElementById("tajweedList");
+      container.innerHTML = UI_STRINGS[state.lang].tajweedRules.map(r => `
+        <div class="tajweed-item" style="border-inline-start-color:${r.color};">
+          <strong style="color:${r.color};">${r.title}</strong>
+          <p>${r.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+    init();
+  </script>
+</body>
+</html>
