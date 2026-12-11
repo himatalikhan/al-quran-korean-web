@@ -1,0 +1,142 @@
+/* Full-Screen TV Display Mode (#072E1E Emerald & #D4AF37 Gold) */
+#alquran-tv-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle at center, #0b3f29 0%, #072e1e 75%, #041d13 100%);
+  color: #ffffff;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem 4rem;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, "Noto Sans KR", "Noto Nastaliq Urdu", sans-serif;
+  user-select: none;
+}
+
+#alquran-tv-overlay.is-active {
+  display: flex;
+}
+
+.tv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  padding-bottom: 1rem;
+}
+
+.tv-surah-badge {
+  color: #d4af37;
+  font-size: clamp(1.2rem, 2.2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.tv-status-pill {
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid #d4af37;
+  color: #d4af37;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.tv-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 2.25rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  overflow-y: auto;
+  padding: 1.5rem 0;
+}
+
+.tv-arabic-text {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: "Amiri Quran", "Scheherazade New", "UthmanicHafs", serif;
+  font-size: clamp(2.4rem, 4.8vw, 4.5rem);
+  line-height: 1.9;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.tv-ayah-end {
+  color: #d4af37;
+  font-size: 0.72em;
+  margin-inline-start: 0.35em;
+}
+
+.tv-translation-text {
+  font-size: clamp(1.35rem, 2.6vw, 2.4rem);
+  line-height: 1.6;
+  color: #f3f6f4;
+  max-width: 1150px;
+  word-break: keep-all;
+}
+
+.tv-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1rem;
+  transition: opacity 0.35s ease;
+}
+
+#alquran-tv-overlay.is-idle .tv-controls {
+  opacity: 0.22;
+}
+
+#alquran-tv-overlay.is-idle .tv-controls:hover,
+#alquran-tv-overlay.is-idle .tv-controls:focus-within {
+  opacity: 1;
+}
+
+.tv-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 999px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.tv-btn:hover,
+.tv-btn:focus {
+  background: rgba(212, 175, 55, 0.25);
+  outline: 2px solid #d4af37;
+  transform: translateY(-1px);
+}
+
+.tv-btn-primary {
+  background: #d4af37;
+  color: #072e1e;
+  border-color: #d4af37;
+}
+
+.tv-btn-primary:hover,
+.tv-btn-primary:focus {
+  background: #e5c34b;
+  color: #072e1e;
+}
+
+@media (max-width: 768px) {
+  #alquran-tv-overlay {
+    padding: 1.25rem 1.25rem;
+  }
+  .tv-btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+  }
+}

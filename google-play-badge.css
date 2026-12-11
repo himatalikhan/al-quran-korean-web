@@ -1,0 +1,55 @@
+/* Google Play Official Badge Guidelines (3.37:1 aspect ratio + clear space) */
+.gp-badge-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px; /* >= 1/4 badge height clear space */
+  text-decoration: none;
+  border: none;
+  background: transparent;
+}
+
+.gp-badge-slot img,
+.gp-badge-slot svg {
+  height: 44px;
+  width: auto;
+  aspect-ratio: 239 / 71;
+  display: block;
+}
+
+.gp-footer-banner {
+  margin: 1.75rem auto 1rem;
+  padding: 1rem 1.25rem;
+  max-width: 680px;
+  border-radius: 14px;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.gp-footer-text {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Automatically hide inside Android WebView wrapper */
+html.is-android-webview .gp-badge-slot,
+html.is-android-webview .gp-footer-banner {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .gp-badge-slot img,
+  .gp-badge-slot svg {
+    height: 38px;
+  }
+  .gp-footer-banner {
+    justify-content: center;
+    text-align: center;
+  }
+}
