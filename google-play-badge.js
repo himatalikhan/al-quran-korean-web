@@ -3,8 +3,10 @@
 
   const PLAY_STORE_URL =
     "https://play.google.com/store/apps/details?id=com.zubairahmed.quranrecitation.korea";
+  const PROMO_VIDEO_EMBED =
+    "https://www.youtube.com/embed/Zk6NkFYUUlk?rel=0&modestbranding=1";
 
-  // Detect native Android WebView wrapper so app users don't see an install button
+  // Hide app download & promo video when running inside the native Android WebView wrapper
   const isAndroidWebView =
     typeof window.AndroidCast !== "undefined" ||
     /\bwv\b/.test(navigator.userAgent) ||
@@ -15,7 +17,6 @@
     return;
   }
 
-  // Official Google Play SVG lockup (unchanged colors & 3.37:1 proportions)
   const BADGE_SVG = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 239 71" role="img" aria-label="Get it on Google Play">
       <rect width="239" height="71" rx="9" fill="#000000"/>
@@ -42,8 +43,8 @@
     return a;
   }
 
-  function mountGooglePlayBadges() {
-    // 1. Mount into any explicit placeholder <div id="google-play-header-badge"></div> or header
+  function mountPromoAndBadges() {
+    // 1. Header Google Play Badge
     const headerTarget =
       document.getElementById("google-play-header-badge") ||
       document.querySelector("header .header-actions, header nav, header");
@@ -51,29 +52,39 @@
       headerTarget.appendChild(createBadgeAnchor("gp-header-badge"));
     }
 
-    // 2. Mount footer download banner at bottom of main content or footer
-    const footerTarget =
-      document.getElementById("google-play-footer-badge") ||
-      document.querySelector("footer") ||
-      document.body;
-
-    if (footerTarget && !document.querySelector(".gp-footer-banner")) {
-      const banner = document.createElement("div");
-      banner.className = "gp-footer-banner";
-      banner.innerHTML = `
-        <p class="gp-footer-text">
-          <strong>Al-Quran Universal for Android</strong><br>
-          Offline Surahs, Hifz Loop, Car Mode &amp; TV Cast
-        </p>
+    // 2. Promotional Video + Google Play Showcase above the footer
+    const footer = document.querySelector("footer");
+    if (footer && !document.querySelector(".gp-promo-section")) {
+      const section = document.createElement("section");
+      section.className = "gp-promo-section";
+      section.setAttribute("aria-label", "Al-Quran Mobile App Preview");
+      section.innerHTML = `
+        <div class="gp-video-frame">
+          <iframe
+            src="${PROMO_VIDEO_EMBED}"
+            title="Al-Quran Universal App Preview"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="gp-promo-copy">
+          <span class="gp-promo-tag">ANDROID APP PREVIEW • 앱 미리보기</span>
+          <h3>Take Al-Quran Universal Everywhere</h3>
+          <p>
+            Watch a quick preview of synchronized Arabic &amp; Korean recitation,
+            offline Surah downloads, Hifz memorization loops, Car Mode, and TV Cast.
+          </p>
+        </div>
       `;
-      banner.appendChild(createBadgeAnchor("gp-footer-badge"));
-      footerTarget.appendChild(banner);
+      section.querySelector(".gp-promo-copy").appendChild(createBadgeAnchor("gp-footer-badge"));
+      footer.parentNode.insertBefore(section, footer);
     }
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountGooglePlayBadges);
+    document.addEventListener("DOMContentLoaded", mountPromoAndBadges);
   } else {
-    mountGooglePlayBadges();
+    mountPromoAndBadges();
   }
 })();
