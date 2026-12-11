@@ -11,22 +11,6 @@
   <link rel="stylesheet" href="./tv-cast-mode.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="./google-play-badge.css" media="print" onload="this.media='all'">
 
-  <!-- Optional Google Analytics 4 (Replace with your Measurement ID if using GA4) -->
-  <script>
-    window.GA_MEASUREMENT_ID = ""; // e.g., "G-ABC123XYZ"
-    if (window.GA_MEASUREMENT_ID) {
-      const s = document.createElement("script");
-      s.async = true;
-      s.src = `https://www.googletagmanager.com/gtag/js?id=${window.GA_MEASUREMENT_ID}`;
-      document.head.appendChild(s);
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){ dataLayer.push(arguments); }
-      window.gtag = gtag;
-      gtag("js", new Date());
-      gtag("config", window.GA_MEASUREMENT_ID);
-    }
-  </script>
-
   <style>
     :root {
       --bg-primary: #071912;
@@ -491,7 +475,7 @@
       background: var(--gold-dim);
     }
 
-    /* Ayah Cards with content-visibility for fast mobile scrolling */
+    /* Ayah Cards with scroll-margin-top so active ayah aligns right below sticky header */
     .ayah-list {
       display: flex;
       flex-direction: column;
@@ -503,8 +487,13 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 1.1rem;
+      scroll-margin-top: 78px;
       content-visibility: auto;
       contain-intrinsic-size: 160px;
+    }
+
+    @media (max-width: 860px) {
+      .ayah-card { scroll-margin-top: 112px; }
     }
 
     .ayah-card.playing {
@@ -821,49 +810,12 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .visitor-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.8rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-    }
-
-    .visitor-stat {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.32rem;
-      color: var(--text-main);
-    }
-
-    .visitor-stat strong {
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald-accent);
-      display: inline-block;
     }
   </style>
 </head>
 <body>
 
-  <header>
+  <header id="mainHeader">
     <div class="brand">
       <div class="brand-badge">القرآن</div>
       <div>
@@ -948,7 +900,6 @@
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Get it on Google Play"
-        onclick="trackEvent('click_google_play', { source: 'sidebar_badge' })"
       >
         <img
           src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
@@ -978,14 +929,7 @@
   </div>
 
   <footer>
-    <div class="visitor-bar" aria-label="Visitor Statistics">
-      <span class="visitor-stat"><span class="live-dot"></span> Total Visits: <strong id="totalVisitsCount">...</strong></span>
-      <span style="color:var(--border);">|</span>
-      <span class="visitor-stat">🎧 Audio Plays: <strong id="totalPlaysCount">...</strong></span>
-    </div>
-    <div>
-      Al-Quran Universal (꾸란 한국어) • Built by Zubair Ahmed • Script &amp; Translations via Quran.com API • Audio via Cloudflare Workers &amp; EveryAyah
-    </div>
+    Script &amp; Translations via Quran.com &amp; QuranEnc • Arabic Audio via Quran.com, EveryAyah • Korean Audio Recorded by the Developer
   </footer>
 
   <!-- Full-Screen TV Screen Mode Overlay -->
@@ -1061,7 +1005,7 @@
         <button class="mini-btn" onclick="closeModal('mainSettingsModal'); enterTvMode();">📺 TV Screen Mode</button>
         <button class="mini-btn" onclick="closeModal('mainSettingsModal'); openModal('tajweedModal');">📖 Tajweed Rules</button>
         <button class="mini-btn" onclick="clearQuranCache()">🗑️ Clear Offline Cache</button>
-        <a class="mini-btn" style="text-decoration:none;" href="https://play.google.com/store/apps/details?id=com.zubairahmed.quranrecitation.korea" target="_blank" rel="noopener noreferrer" onclick="trackEvent('click_google_play', { source: 'settings_modal' })">📱 Google Play App</a>
+        <a class="mini-btn" style="text-decoration:none;" href="https://play.google.com/store/apps/details?id=com.zubairahmed.quranrecitation.korea" target="_blank" rel="noopener noreferrer">📱 Google Play App</a>
         <a class="mini-btn" style="text-decoration:none;" href="https://youtu.be/Zk6NkFYUUlk" target="_blank" rel="noopener noreferrer">▶ Watch Demo Short</a>
       </div>
     </div>
@@ -1130,63 +1074,6 @@
       if (!container || container.dataset.loaded) return;
       container.dataset.loaded = "1";
       container.innerHTML = `<iframe src="https://www.youtube.com/embed/Zk6NkFYUUlk?autoplay=1" title="Al-Quran Universal Preview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-    }
-
-    // =========================================================
-    // VISITOR COUNTER & EVENT TRACKING (Deferred non-blocking)
-    // =========================================================
-    const COUNTER_NAMESPACE = "alquran-universal-himatali";
-
-    async function initVisitorCounter() {
-      const visitsEl = document.getElementById("totalVisitsCount");
-      const playsEl = document.getElementById("totalPlaysCount");
-      const sessionKey = "alquran_visit_counted";
-
-      try {
-        const visitEndpoint = sessionStorage.getItem(sessionKey)
-          ? `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/page-visits`
-          : `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/page-visits/up`;
-
-        const [visitRes, playRes] = await Promise.all([
-          fetch(visitEndpoint),
-          fetch(`https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/audio-plays`)
-        ]);
-
-        if (visitRes.ok) {
-          const visitData = await visitRes.json();
-          visitsEl.textContent = Number(visitData.count || 1).toLocaleString();
-          sessionStorage.setItem(sessionKey, "1");
-        } else {
-          visitsEl.textContent = "—";
-        }
-
-        if (playRes.ok) {
-          const playData = await playRes.json();
-          playsEl.textContent = Number(playData.count || 0).toLocaleString();
-        } else {
-          playsEl.textContent = "0";
-        }
-      } catch {
-        visitsEl.textContent = "—";
-        playsEl.textContent = "—";
-      }
-    }
-
-    function incrementPlayCounter() {
-      fetch(`https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/audio-plays/up`)
-        .then(r => r.ok ? r.json() : null)
-        .then(data => {
-          if (data && typeof data.count === "number") {
-            document.getElementById("totalPlaysCount").textContent = data.count.toLocaleString();
-          }
-        })
-        .catch(() => {});
-    }
-
-    function trackEvent(eventName, params = {}) {
-      if (typeof window.gtag === "function") {
-        window.gtag("event", eventName, params);
-      }
     }
 
     // Cloudflare Workers Audio Endpoints
@@ -1485,7 +1372,7 @@
       {
         id: "noreen_siddiq",
         name: {
-          en: "Noreen Muhammad Siddiq (Workers CDN)",
+          en: "Noreen Muhammad Siddiq (Cloudflare)",
           ko: "노린 무함마드 시디크 (Noreen)",
           ar: "نورين محمد صديق",
           ur: "نورین محمد صدیق",
@@ -1588,7 +1475,21 @@
       populateReciterSelect();
       renderTajweedRules();
       await Promise.all([loadSurahList(), loadSurah(1)]);
-      setTimeout(initVisitorCounter, 400);
+    }
+
+    // =========================================================
+    // SCROLL ACTIVE AYAH TO TOP BELOW STICKY HEADER
+    // =========================================================
+    function scrollAyahToTop(idx) {
+      const card = document.getElementById(`ayah-card-${idx}`);
+      if (!card) return;
+      const header = document.getElementById("mainHeader");
+      const headerHeight = header ? header.getBoundingClientRect().height : 72;
+      const targetY = card.getBoundingClientRect().top + window.scrollY - headerHeight - 8;
+      window.scrollTo({
+        top: Math.max(0, targetY),
+        behavior: "smooth"
+      });
     }
 
     // =========================================================
@@ -1598,7 +1499,6 @@
       state.tvMode = true;
       document.getElementById("tvOverlay").classList.add("active");
       updateTvDisplay();
-      trackEvent("enter_tv_mode", { surah: state.surah, language: state.lang });
 
       const el = document.documentElement;
       if (el.requestFullscreen && !document.fullscreenElement) {
@@ -1695,7 +1595,6 @@
       state.surah = surahNum;
       state.currentAyahIdx = 0;
       state.waheedPart = 1;
-      trackEvent("select_surah", { surah_number: surahNum, language: state.lang });
       renderSurahList(document.getElementById("surahSearch").value);
       renderWaheedPartsBar();
 
@@ -1786,7 +1685,6 @@
       stopAudio();
       ensureLanguageFont(lang);
       state.lang = lang;
-      trackEvent("change_language", { language: lang });
       const t = UI_STRINGS[lang];
       document.documentElement.lang = lang;
       document.documentElement.dir = t.dir;
@@ -1899,10 +1797,9 @@
       stopAudio();
       state.isPlaying = true;
       state.waheedPart = partNum;
-      incrementPlayCounter();
-      trackEvent("play_audio", { reciter: "waheed_zafar", surah: state.surah, part: partNum });
       renderWaheedPartsBar();
       updatePlayButtonLabel();
+      scrollAyahToTop(0);
 
       const totalParts = WAHEED_SPLIT_PARTS[state.surah] || 0;
       const filename = totalParts > 0
@@ -1995,8 +1892,6 @@
       } else if ((state.lang === "ko" && state.koreanMode === "waheed_full") || state.reciter === "waheed_zafar") {
         playWaheedFullSurah(state.waheedPart || 1);
       } else {
-        incrementPlayCounter();
-        trackEvent("play_audio", { reciter: state.reciter, surah: state.surah, mode: state.playMode });
         playSingleAyah(state.currentAyahIdx);
       }
     }
@@ -2039,8 +1934,7 @@
       updateTvDisplay();
 
       document.querySelectorAll(".ayah-card").forEach((c, i) => c.classList.toggle("playing", i === idx));
-      const activeCard = document.getElementById(`ayah-card-${idx}`);
-      if (activeCard) activeCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      scrollAyahToTop(idx);
 
       const verse = state.verses[idx];
       const fileCode = `${pad3(state.surah)}${pad3(verse.num)}.mp3`;
@@ -2164,6 +2058,7 @@
         playSingleAyah(target);
       } else {
         state.currentAyahIdx = target;
+        scrollAyahToTop(target);
         updateTvDisplay();
       }
     }
@@ -2174,6 +2069,7 @@
         playSingleAyah(target);
       } else {
         state.currentAyahIdx = target;
+        scrollAyahToTop(target);
         updateTvDisplay();
       }
     }
@@ -2194,8 +2090,5 @@
 
     init();
   </script>
-
-  <!-- Cloudflare Web Analytics (Paste your token from Cloudflare Dashboard > Web Analytics) -->
-  <!-- <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_CF_BEACON_TOKEN"}'></script> -->
 </body>
 </html>
