@@ -826,19 +826,22 @@
     </div>
 
     <div class="header-actions">
-      <div class="lang-switcher" role="group" aria-label="UI Language">
-        <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">English</button>
-        <button class="lang-btn" data-lang="ko" onclick="setLanguage('ko')">한국어</button>
-        <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">العربية</button>
-        <button class="lang-btn" data-lang="ur" onclick="setLanguage('ur')">اردو</button>
-        <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिन्दी</button>
-        <button class="lang-btn" data-lang="es" onclick="setLanguage('es')">Español</button>
-        <button class="lang-btn" data-lang="bn" onclick="setLanguage('bn')">বাংলা</button>
-        <button class="lang-btn" data-lang="sd" onclick="setLanguage('sd')">سنڌي</button>
-        <button class="lang-btn" data-lang="ps" onclick="setLanguage('ps')">پښتو</button>
-        <button class="lang-btn" data-lang="pa" onclick="setLanguage('pa')">ਪੰਜਾਬੀ / پنجابی</button>
-        <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">Français</button>
-      </div>
+      <label style="display:flex;align-items:center;gap:0.45rem;">
+        <span aria-hidden="true">🌐</span>
+        <select id="headerLangSelect" aria-label="Language" onchange="setLanguage(this.value)" style="background:var(--bg-card);color:var(--text-main);border:1px solid var(--border);border-radius:999px;padding:0.55rem 0.9rem;font-size:1rem;">
+          <option value="en">English</option>
+          <option value="ko">한국어</option>
+          <option value="ar">العربية</option>
+          <option value="ur">اردو</option>
+          <option value="hi">हिन्दी</option>
+          <option value="es">Español</option>
+          <option value="bn">বাংলা</option>
+          <option value="sd">سنڌي</option>
+          <option value="ps">پښتو</option>
+          <option value="pa">ਪੰਜਾਬੀ / پنجابی</option>
+          <option value="fr">Français</option>
+        </select>
+      </label>
       <button class="icon-btn tv-launch-btn" onclick="enterTvMode()" id="btnTvMode">📺 TV Mode</button>
       <button class="icon-btn" onclick="openModal('tajweedModal')" id="btnTajweed">Tajweed Rules</button>
       <button class="icon-btn" onclick="openModal('mainSettingsModal')" id="btnMainSettings">⚙️ Main Settings</button>
@@ -1745,7 +1748,7 @@
       document.documentElement.lang = lang;
       document.documentElement.dir = t.dir;
 
-      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      const headerLangSelect = document.getElementById("headerLangSelect"); if (headerLangSelect) headerLangSelect.value = lang;
       document.getElementById("settingsLangSelect").value = lang;
 
       document.getElementById("appTitle").textContent = t.appTitle;
