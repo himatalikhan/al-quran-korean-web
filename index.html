@@ -818,7 +818,7 @@
 
   <header id="mainHeader">
     <div class="brand">
-      <div class="brand-badge">القرآن</div>
+      <div class="brand-badge notranslate" translate="no" lang="ar" dir="rtl">القرآن</div>
       <div>
         <h1 id="appTitle">Al-Quran Universal</h1>
         <p id="appSubtitle">Arabic • English • Korean • Urdu • Hindi • Spanish • Bengali • Sindhi • Pashto • Punjabi • French</p>
@@ -859,7 +859,7 @@
     <section class="reader">
       <div class="surah-banner">
         <span class="pill-badge" id="surahMetaBadge">Surah 1 • 7 Ayahs</span>
-        <div class="banner-arabic" id="bannerArabic">سُورَةُ الْفَاتِحَةِ</div>
+        <div class="banner-arabic notranslate" translate="no" lang="ar" dir="rtl" id="bannerArabic">سُورَةُ الْفَاتِحَةِ</div>
         <div class="banner-title" id="bannerTitle">Al-Fatihah</div>
         <div class="banner-sub" id="bannerSub">King Fahd Complex Uthmani Script • Sahih International</div>
 
@@ -960,7 +960,7 @@
     </div>
 
     <div class="tv-stage">
-      <div class="tv-arabic" id="tvArabicText">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+      <div class="tv-arabic notranslate" translate="no" lang="ar" dir="rtl" id="tvArabicText">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
       <div class="tv-translation" id="tvTranslationText">In the name of Allah, the Entirely Merciful, the Especially Merciful.</div>
     </div>
 
@@ -1619,7 +1619,7 @@
               <strong>${s.name_simple}</strong>
               <span>${s.verses_count} ${UI_STRINGS[state.lang].ayahLabel}</span>
             </div>
-            <span class="surah-ar">${s.name_arabic}</span>
+            <span class="surah-ar notranslate" translate="no" lang="ar" dir="rtl">${s.name_arabic}</span>
           `;
           frag.appendChild(btn);
         });
@@ -1728,7 +1728,7 @@
               <button class="mini-btn" onclick="playSingleAyah(${idx})">▶</button>
             </div>
           </div>
-          <div class="arabic-text ${isIndoPak ? 'indopak' : ''}" style="font-size:${state.fontSize}px;">${v.arabic}</div>
+          <div translate="no" lang="ar" dir="rtl" class="arabic-text notranslate ${isIndoPak ? 'indopak' : ''}" style="font-size:${state.fontSize}px;">${v.arabic}</div>
           <div class="translation-text ${isRtlTrans ? 'rtl-trans' : ''} ${state.lang === 'ur' ? 'urdu' : ''}">${v.translation}</div>
           ${v.footnotes ? `<div class="translation-text" style="font-size:0.85em;opacity:0.85;">${v.footnotes.replace(/</g,"&lt;")}</div>` : ""}
         `;
