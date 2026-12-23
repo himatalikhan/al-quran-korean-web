@@ -2006,6 +2006,8 @@
         if (!state.isPlaying) return;
         if (state.lang === "ko") {
           playKoreanAyahAudio(verse, fileCode, () => playSingleAyah(idx + 1));
+        } else if (state.lang === "ps") {
+          playUrl(`https://pub-55dd85f082a24d278ccb86cf0ff2161d.r2.dev/ps-abdulwali/${fileCode}`, () => playSingleAyah(idx + 1));
         } else if (state.lang === "sd") {
           playUrl(`https://sindhi-ayahs.himatali.workers.dev/${pad3(state.surah)}/${fileCode}`, () => playSingleAyah(idx + 1));
         } else if (state.lang === "ur" && state.urduVoice === "shamshad") {
