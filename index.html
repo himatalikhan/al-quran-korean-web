@@ -2086,7 +2086,13 @@
       clearTimeout(speakTimer);
       window.speechSynthesis.cancel();
 
-      const utter = new SpeechSynthesisUtterance(text);
+      const cleanText = String(text || "")
+        .replace(/\[\d+\]/g, "")
+        .replace(/\(\d+\)/g, "")
+        .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      const utter = new SpeechSynthesisUtterance(cleanText);
       utter.voice = voice;
       utter.lang = voice.lang;
       utter.volume = 1;
