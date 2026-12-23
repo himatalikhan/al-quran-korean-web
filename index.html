@@ -2011,18 +2011,24 @@
         audioPlayer.onended = () => { if (state.isPlaying) onEnded(); };
         audioPlayer.onerror = () => fallback("media " + (audioPlayer.error ? audioPlayer.error.code : "?"));
         audioPlayer.onplaying = () => { started = true; };
-        audioPlayer.src = koreanWorkerUrl;
-        audioPlayer.load();
+        // Korean worker returns 206 Partial Content even without a Range
+        // request, which Chrome/Samsung reject as media error 4. Fetch the
+        // clip and play it from a blob URL instead.
+        fetch(koreanWorkerUrl).then(r => {
+          if (!r.ok && r.status !== 206) throw new Error("http " + r.status);
+          return r.blob();
+        }).then(blob => {
+          if (!state.isPlaying) return;
+          audioPlayer.src = URL.createObjectURL(blob);
+          audioPlayer.load();
+          doPlay();
+        }).catch(err => fallback(err && err.message ? err.message : "fetch"));
         const doPlay = () => {
           audioPlayer.play().then(() => { started = true; }).catch(err => {
             fallback(err && err.name ? err.name : "play");
           });
         };
-        if (audioPlayer.readyState >= 2) doPlay();
-        else {
-          audioPlayer.oncanplay = () => { audioPlayer.oncanplay = null; doPlay(); };
-          setTimeout(() => { if (!started && state.isPlaying) doPlay(); }, 2500);
-        }
+
       };
       attempt();
     }
