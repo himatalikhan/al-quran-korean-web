@@ -1998,9 +1998,9 @@
           speakText(verse.translation, "ko", onEnded);
         }
       };
+      audioPlayer.onended = null;
+      audioPlayer.onerror = null;
       audioPlayer.pause();
-      audioPlayer.removeAttribute("src");
-      audioPlayer.load();
       const rec = new Audio(koreanWorkerUrl);
       rec.preload = "auto";
       state.currentAudio = rec;
