@@ -885,10 +885,6 @@
             <strong>5. 한국어 TTS (라와드)</strong>
             <span>Korean TTS — Rawwad Translation</span>
           </button>
-          <button class="ko-audio-btn" id="koBtnWaheed" onclick="selectKoreanMode('waheed_full')">
-            <strong>4. 카리 와히드 자파르</strong>
-            <span>Waheed Zafar (Ar+Ko)</span>
-          </button>
         </div>
 
         <div class="waheed-parts-bar" id="waheedPartsBar"></div>
@@ -1816,7 +1812,6 @@
       document.getElementById("koBtnSaud").classList.toggle("active", mode === "saud_ar_ko");
       document.getElementById("koBtnShatriDual").classList.toggle("active", mode === "shatri_ar_ko");
       document.getElementById("koBtnKoOnly").classList.toggle("active", mode === "korean_only");
-      document.getElementById("koBtnWaheed").classList.toggle("active", mode === "waheed_full");
       const koTtsBtn = document.getElementById("koBtnTts");
       if (koTtsBtn) koTtsBtn.classList.toggle("active", mode === "korean_tts");
       const newEdition = mode === "korean_tts" ? "korean_rwwad" : "korean_hamid";
@@ -1995,15 +1990,24 @@
 
     function playKoreanAyahAudio(verse, fileCode, onEnded) {
       const koreanWorkerUrl = `${WORKERS_CDN.koreanAyahs}/${fileCode}`;
-      audioPlayer.pause();
-      audioPlayer.src = koreanWorkerUrl;
-      audioPlayer.onended = () => { if (state.isPlaying) onEnded(); };
-      audioPlayer.onerror = () => {
-        if (state.isPlaying) speakText(verse.translation, "ko", onEnded);
+      let started = false;
+      let fellBack = false;
+      const fallback = () => {
+        if (!started && !fellBack && state.isPlaying) {
+          fellBack = true;
+          speakText(verse.translation, "ko", onEnded);
+        }
       };
-      audioPlayer.play().catch(() => {
-        if (state.isPlaying) speakText(verse.translation, "ko", onEnded);
-      });
+      audioPlayer.pause();
+      audioPlayer.removeAttribute("src");
+      audioPlayer.load();
+      const rec = new Audio(koreanWorkerUrl);
+      rec.preload = "auto";
+      state.currentAudio = rec;
+      rec.onplaying = () => { started = true; };
+      rec.onended = () => { if (state.isPlaying) onEnded(); };
+      rec.onerror = fallback;
+      rec.play().then(() => { started = true; }).catch(fallback);
     }
 
     function playSingleAyah(idx) {
@@ -2146,6 +2150,7 @@
 
     function stopAudio() {
       state.isPlaying = false;
+      if (state.currentAudio) { try { state.currentAudio.pause(); } catch(e) {} state.currentAudio = null; }
       clearTimeout(speakTimer);
       audioPlayer.pause();
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
