@@ -2057,10 +2057,10 @@
         v => v.lang && v.lang.toLowerCase().startsWith(want)
       );
       if (matching.length > 0) {
-        if (want === "ko") {
-          return matching.find(v => /koc|kod|male|남성/i.test(v.name)) || matching[0];
-        }
-        return matching[0];
+        const male = matching.find(v => /male|man|deep|koc|kod|남성|aman|ravi|hemant|prabhat|madhur|george|david|daniel|thomas|henri|paul|jorge|diego|carlos|hamed|salim/i.test(v.name));
+        if (male) return male;
+        const notFemale = matching.find(v => !/female|woman|zira|samantha|karen|moira|fiona|veena|lekha|priya|heera|kalpana|swara|zira|hortense|julie|amelie|audrey|maria|lucia|elena|sofia|yuna|seoyeon|female/i.test(v.name));
+        return notFemale || matching[0];
       }
       return want === "en" ? (cachedVoices.find(v => v.default) || null) : null;
     }
@@ -2089,9 +2089,11 @@
       const utter = new SpeechSynthesisUtterance(text);
       utter.voice = voice;
       utter.lang = voice.lang;
+      utter.volume = 1;
+      utter.pitch = 0.72;
+      utter.rate = 0.92;
       if (lang === "ko") {
-        utter.pitch = 0.85;
-        utter.rate = 0.92;
+        utter.pitch = 0.78;
       }
       utter.onend = () => { if (state.isPlaying) onEnded(); };
       utter.onerror = (e) => {
