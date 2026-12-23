@@ -881,6 +881,10 @@
             <strong>3. 한국어 녹음만</strong>
             <span>Korean Recorded Audio Only</span>
           </button>
+          <button class="ko-audio-btn" id="koBtnTts" onclick="selectKoreanMode('korean_tts')">
+            <strong>5. 한국어 TTS (라와드)</strong>
+            <span>Korean TTS — Rawwad Translation</span>
+          </button>
           <button class="ko-audio-btn" id="koBtnWaheed" onclick="selectKoreanMode('waheed_full')">
             <strong>4. 카리 와히드 자파르</strong>
             <span>Waheed Zafar (Ar+Ko)</span>
@@ -1479,6 +1483,7 @@
     };
 
     const EXTERNAL_TRANSLATIONS = {
+      ko: { type: "quranenc", key: "korean_hamid" },
       sd: { type: "alquran", edition: "sd.amroti" },
       ps: { type: "alquran", edition: "ps.abdulwali" },
       fr: { type: "alquran", edition: "fr.hamidullah" },
@@ -1495,6 +1500,7 @@
       urduVoice: "shamshad",
       playMode: "dual",
       koreanMode: "shatri_ar_ko",
+      koreanEdition: "korean_hamid",
       waheedPart: 1,
       fontSize: 31,
       isPlaying: false,
@@ -1643,7 +1649,7 @@
 
       const activeScript = state.script === "indopak" ? "indopak" : "uthmani";
       const transId = TRANSLATION_IDS[state.lang] || 20;
-      const cacheKey = `surah_${surahNum}_${activeScript}_${EXTERNAL_TRANSLATIONS[state.lang] ? state.lang : transId}_v3`;
+      const cacheKey = `surah_${surahNum}_${activeScript}_${state.lang === "ko" ? state.koreanEdition : (EXTERNAL_TRANSLATIONS[state.lang] ? state.lang : transId)}_v4`;
 
       const cachedVerses = getCache(cacheKey);
       if (cachedVerses && cachedVerses.length) {
@@ -1658,7 +1664,8 @@
       ayahList.innerHTML = `<div class="ayah-card" style="text-align:center;color:var(--text-muted);">Loading...</div>`;
 
       try {
-        const ext = EXTERNAL_TRANSLATIONS[state.lang];
+        let ext = EXTERNAL_TRANSLATIONS[state.lang];
+        if (state.lang === "ko") ext = { type: "quranenc", key: state.koreanEdition };
         const transUrl = ext
           ? (ext.type === "quranenc"
               ? `https://quranenc.com/api/v1/translation/sura/${ext.key}/${surahNum}`
@@ -1679,6 +1686,13 @@
           rawTrans = ((transData.data && transData.data.ayahs) || []).map(x => ({ text: x.text || "" }));
         } else {
           rawTrans = transData.translations || [];
+        }
+
+        if (state.lang === "ko" && state.koreanEdition === "korean_rwwad" && rawTrans.every(x => !(x.text || "").trim())) {
+          const fb = await fetch(`https://quranenc.com/api/v1/translation/sura/korean_hamid/${surahNum}`);
+          const fbData = await fb.json();
+          rawTrans = (fbData.result || []).map(x => ({ text: x.translation || "", footnotes: x.footnotes || "" }));
+          document.getElementById("audioStatus").textContent = "* Rawwad Korean is not published for this surah yet, so Traditional Dr. Choi text is shown.";
         }
 
         state.verses = rawVerses.map((v, idx) => ({
@@ -1707,7 +1721,9 @@
       document.getElementById("surahMetaBadge").textContent = `${ch.id} • ${ch.verses_count} ${t.ayahLabel}`;
       document.getElementById("bannerArabic").textContent = ch.name_arabic;
       document.getElementById("bannerTitle").textContent = ch.name_simple;
-      document.getElementById("bannerSub").textContent = t.bannerSubUthmani;
+      document.getElementById("bannerSub").textContent = state.lang === "ko"
+        ? (state.koreanEdition === "korean_rwwad" ? "우스마니 원문 • 최영길 박사 (라와드) · Source: QuranEnc.com" : "우스마니 원문 • 최영길 박사 (전통) · Source: QuranEnc.com")
+        : t.bannerSubUthmani;
       updatePlayButtonLabel();
     }
 
@@ -1801,6 +1817,11 @@
       document.getElementById("koBtnShatriDual").classList.toggle("active", mode === "shatri_ar_ko");
       document.getElementById("koBtnKoOnly").classList.toggle("active", mode === "korean_only");
       document.getElementById("koBtnWaheed").classList.toggle("active", mode === "waheed_full");
+      const koTtsBtn = document.getElementById("koBtnTts");
+      if (koTtsBtn) koTtsBtn.classList.toggle("active", mode === "korean_tts");
+      const newEdition = mode === "korean_tts" ? "korean_rwwad" : "korean_hamid";
+      const editionChanged = state.koreanEdition !== newEdition;
+      state.koreanEdition = newEdition;
 
       if (mode === "saud_ar_ko") {
         state.reciter = "Saood_ash-Shuraym_128kbps";
@@ -1813,6 +1834,8 @@
       } else if (mode === "waheed_full") {
         state.reciter = "waheed_zafar";
         state.playMode = "dual";
+      } else if (mode === "korean_tts") {
+        state.playMode = "dual";
       }
 
       const reciterSelect = document.getElementById("reciterSelect");
@@ -1822,6 +1845,12 @@
 
       renderWaheedPartsBar();
       updatePlayButtonLabel();
+      if (editionChanged && state.lang === "ko") {
+        loadSurah(state.surah).then(() => {
+          if (autoStart) playSingleAyah(state.currentAyahIdx);
+        });
+        return;
+      }
 
       if (autoStart) {
         if (mode === "waheed_full") {
@@ -2004,7 +2033,9 @@
 
       const playTranslationStep = () => {
         if (!state.isPlaying) return;
-        if (state.lang === "ko") {
+        if (state.lang === "ko" && state.koreanMode === "korean_tts") {
+          speakText(verse.translation, "ko", () => playSingleAyah(idx + 1));
+        } else if (state.lang === "ko") {
           playKoreanAyahAudio(verse, fileCode, () => playSingleAyah(idx + 1));
         } else if (state.lang === "ps") {
           playUrl(`https://pub-55dd85f082a24d278ccb86cf0ff2161d.r2.dev/ps-abdulwali/${fileCode}`, () => playSingleAyah(idx + 1));
