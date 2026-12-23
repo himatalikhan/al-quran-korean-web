@@ -1995,19 +1995,22 @@
       const fallback = () => {
         if (!started && !fellBack && state.isPlaying) {
           fellBack = true;
+          document.getElementById("audioStatus").textContent = "Korean recorded audio failed, using TTS for this ayah.";
           speakText(verse.translation, "ko", onEnded);
         }
       };
-      audioPlayer.onended = null;
-      audioPlayer.onerror = null;
-      audioPlayer.pause();
-      const rec = new Audio(koreanWorkerUrl);
-      rec.preload = "auto";
-      state.currentAudio = rec;
-      rec.onplaying = () => { started = true; };
-      rec.onended = () => { if (state.isPlaying) onEnded(); };
-      rec.onerror = fallback;
-      rec.play().then(() => { started = true; }).catch(fallback);
+      // Reuse the same player that already played Arabic (browser autoplay
+      // unlock); a brand-new Audio() after Arabic ends is blocked on
+      // Android Chrome and was falling back to TTS every time.
+      audioPlayer.onended = () => { if (state.isPlaying) onEnded(); };
+      audioPlayer.onerror = fallback;
+      audioPlayer.onplaying = () => { started = true; };
+      audioPlayer.src = koreanWorkerUrl;
+      audioPlayer.load();
+      audioPlayer.play().then(() => { started = true; }).catch(err => {
+        if (err && err.name === "AbortError") return;
+        fallback();
+      });
     }
 
     function playSingleAyah(idx) {
