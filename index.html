@@ -1992,25 +1992,32 @@
       const koreanWorkerUrl = `${WORKERS_CDN.koreanAyahs}/${fileCode}`;
       let started = false;
       let fellBack = false;
-      const fallback = () => {
-        if (!started && !fellBack && state.isPlaying) {
-          fellBack = true;
-          document.getElementById("audioStatus").textContent = "Korean recorded audio failed, using TTS for this ayah.";
-          speakText(verse.translation, "ko", onEnded);
+      let retried = false;
+      const fallback = (why) => {
+        if (started || fellBack || !state.isPlaying) return;
+        if (!retried) {
+          retried = true;
+          setTimeout(() => { if (state.isPlaying && !started) attempt(); }, 350);
+          return;
         }
+        fellBack = true;
+        document.getElementById("audioStatus").textContent = `Korean recorded audio failed (${why || "error"}), using TTS for this ayah.`;
+        speakText(verse.translation, "ko", onEnded);
       };
       // Reuse the same player that already played Arabic (browser autoplay
       // unlock); a brand-new Audio() after Arabic ends is blocked on
       // Android Chrome and was falling back to TTS every time.
-      audioPlayer.onended = () => { if (state.isPlaying) onEnded(); };
-      audioPlayer.onerror = fallback;
-      audioPlayer.onplaying = () => { started = true; };
-      audioPlayer.src = koreanWorkerUrl;
-      audioPlayer.load();
-      audioPlayer.play().then(() => { started = true; }).catch(err => {
-        if (err && err.name === "AbortError") return;
-        fallback();
-      });
+      const attempt = () => {
+        audioPlayer.onended = () => { if (state.isPlaying) onEnded(); };
+        audioPlayer.onerror = () => fallback("media " + (audioPlayer.error ? audioPlayer.error.code : "?"));
+        audioPlayer.onplaying = () => { started = true; };
+        audioPlayer.src = koreanWorkerUrl;
+        audioPlayer.load();
+        audioPlayer.play().then(() => { started = true; }).catch(err => {
+          fallback(err && err.name ? err.name : "play");
+        });
+      };
+      attempt();
     }
 
     function playSingleAyah(idx) {
